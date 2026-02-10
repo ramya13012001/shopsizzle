@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 public class ResourceNotFoundException extends RuntimeException {
+    private String keyword;
+    private String productName;
+    private String productName1;
     private String fieldName;
     private Long fieldId;
     private String resouceName;

@@ -1,12 +1,11 @@
 package com.Shop.Sizzle.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.*;
+
+import java.util.List;
 
 @Entity(name = "categories")
 @Data
@@ -20,4 +19,6 @@ public class Category {
     @NotBlank(message = "Category Name must not be blank.")
     @Size(min = 5,message = "Category Name must contain more than 5 characters.")
     String categoryName;
+    @OneToMany(mappedBy = "category",cascade=CascadeType.ALL)
+    private List<Product> products;
 }
